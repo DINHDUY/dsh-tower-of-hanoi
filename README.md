@@ -20,7 +20,7 @@ This repository is a DeepSeek Harness plugin bundle, so anyone can install it wi
 
 **@local/tower-of-hanoi** is a game. It runs inside the DeepSeek Harness web app once installed.
 
-The GitHub Pages showcase for this game is published at:
+It is also published as a playable web page at:
 
    https://DINHDUY.github.io/dsh-tower-of-hanoi/
 
