@@ -1,0 +1,3 @@
+- insert:
+    - id: tower-of-hanoi
+      name: '@local/tower-of-hanoi'
