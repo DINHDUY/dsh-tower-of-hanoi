@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tower of Hanoi",
+    "description": "A canvas Tower of Hanoi puzzle: move disks between three pegs one at a time, never placing a larger disk on a smaller one, and solve each level in the fewest moves."
+  }
+}
