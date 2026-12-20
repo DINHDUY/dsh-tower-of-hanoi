@@ -2,74 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>@local/tower-of-hanoi</title>
 <meta name="description" content="">
 <style>
+
 :root {
   color-scheme: light dark;
-  --bg: #f6f7f9;
-  --card: #ffffff;
-  --fg: #1c2024;
-  --muted: #57606a;
-  --line: #d0d7de;
-  --accent: #2b6cb0;
-  --code-bg: #eff2f5;
+  --dsw-alias-bg-base: #f6f7f9;
+  --dsw-alias-bg-page-primary: #f6f7f9;
+  --dsw-alias-bg-l0: #eceef2;
+  --dsw-alias-bg-layer-0: #eceef2;
+  --dsw-alias-bg-layer-1: #ffffff;
+  --dsw-alias-bg-layer-2: #e8ebf0;
+  --dsw-alias-label-primary: #1c2025;
+  --dsw-alias-label: #1c2025;
+  --dsw-alias-label-secondary: #57606a;
+  --dsw-alias-text-primary: #1c2025;
+  --dsw-alias-text-l1: #1c2025;
+  --dsw-alias-text-l2: #57606a;
+  --dsw-alias-text-l3: #8b949e;
+  --dsw-alias-text-main: #1c2025;
+  --dsw-alias-text-tertiary: #57606a;
+  --dsw-alias-text-strong: #1c2025;
+  --dsw-alias-fg-default: #1c2025;
+  --dsw-alias-fg-1: #1c2025;
+  --dsw-alias-fg-primary: #1c2025;
+  --dsw-alias-border-l1: #d8dde3;
+  --dsw-alias-border: #d8dde3;
+  --dsw-alias-accent: #4176e6;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0d1117;
-    --card: #161b22;
-    --fg: #e6edf3;
-    --muted: #8b949e;
-    --line: #30363d;
-    --accent: #79b8f1;
-    --code-bg: #21262d;
+    --dsw-alias-bg-base: #0f1115;
+    --dsw-alias-bg-page-primary: #0f1115;
+    --dsw-alias-bg-l0: #15181d;
+    --dsw-alias-bg-layer-0: #15181d;
+    --dsw-alias-bg-layer-1: #1c2026;
+    --dsw-alias-bg-layer-2: #232830;
+    --dsw-alias-label-primary: #e6edf3;
+    --dsw-alias-label: #e6edf3;
+    --dsw-alias-label-secondary: #8b949e;
+    --dsw-alias-text-primary: #e6edf3;
+    --dsw-alias-text-l1: #e6edf3;
+    --dsw-alias-text-l2: #8b949e;
+    --dsw-alias-text-l3: #6e7681;
+    --dsw-alias-text-main: #e6edf3;
+    --dsw-alias-text-tertiary: #8b949e;
+    --dsw-alias-text-strong: #e6edf3;
+    --dsw-alias-fg-default: #e6edf3;
+    --dsw-alias-fg-1: #e6edf3;
+    --dsw-alias-fg-primary: #e6edf3;
+    --dsw-alias-border-l1: #2d333b;
+    --dsw-alias-border: #2d333b;
+    --dsw-alias-accent: #5686fe;
   }
 }
+
 * { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.6;
 }
-main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-header { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
-.icon { width: 64px; height: 64px; flex: none; }
-.icon svg { width: 64px; height: 64px; display: block; }
-h1 { margin: 0; font-size: 28px; line-height: 1.25; }
-.tagline { margin: 6px 0 0; color: var(--muted); }
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px 22px;
-  margin-bottom: 18px;
+.pp-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-bg-layer-1);
 }
-.card h2 { margin: 0 0 10px; font-size: 17px; }
-.card p { margin: 8px 0; }
-ol { margin: 8px 0; padding-left: 22px; }
-pre {
-  background: var(--code-bg);
-  border: 1px solid var(--line);
+.pp-bar-icon { width: 22px; height: 22px; display: inline-flex; flex: none; }
+.pp-bar-icon svg { width: 22px; height: 22px; display: block; }
+.pp-bar-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-bar-spacer { margin-left: auto; }
+.pp-install {
+  background: var(--dsw-alias-accent);
+  color: #ffffff;
+  border: none;
   border-radius: 8px;
-  padding: 12px 14px;
-  overflow-x: auto;
-  margin: 10px 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
 }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
-p code { background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
-a { color: var(--accent); }
-.muted { color: var(--muted); }
-footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+.pp-gh { color: var(--dsw-alias-label-secondary); font-size: 13px; text-decoration: none; white-space: nowrap; }
+.pp-gh:hover { color: var(--dsw-alias-label-primary); }
+#pp-game { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
+.pp-error { padding: 32px 24px; color: var(--dsw-alias-label-secondary); font-size: 14px; line-height: 1.6; }
+.pp-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.pp-modal[hidden] { display: none; }
+.pp-modal-card {
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 12px;
+  width: min(480px, 100%);
+  max-height: 80vh;
+  overflow: auto;
+}
+.pp-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  font-weight: 600;
+}
+.pp-modal-close { background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--dsw-alias-label-secondary); padding: 0 4px; }
+.pp-modal-body { padding: 14px 16px 18px; }
+.pp-modal-body ol { margin: 8px 0 12px; padding-left: 22px; }
+.pp-modal-body pre { background: var(--dsw-alias-bg-layer-2); border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 10px 0; }
+.pp-modal-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.pp-modal-body .pp-muted { color: var(--dsw-alias-label-secondary); font-size: 13px; }
+.pp-modal-body a { color: var(--dsw-alias-accent); }
 </style>
 </head>
 <body>
-<main>
-<header>
-<div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<div class="pp-bar">
+<span class="pp-bar-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <rect x="2" y="2" width="60" height="60" rx="10" fill="#0b1020" stroke="rgba(120, 180, 255, 0.4)" stroke-width="2"/>
   <rect x="8" y="48" width="48" height="6" rx="2" fill="#8a5a33"/>
   <rect x="14" y="16" width="4" height="32" rx="2" fill="#c9d2de"/>
@@ -81,30 +148,122 @@ footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
   <rect x="32" y="42" width="16" height="6" rx="3" fill="#4dd07a"/>
   <rect x="34" y="36" width="12" height="6" rx="3" fill="#3fb7e0"/>
   <rect x="48" y="42" width="12" height="6" rx="3" fill="#b06ae0"/>
-</svg></div>
-<div>
-<h1>@local/tower-of-hanoi</h1>
-
+</svg></span>
+<span class="pp-bar-title">@local/tower-of-hanoi</span>
+<span class="pp-bar-spacer"></span>
+<button class="pp-install" id="pp-install" type="button">Install in DeepSeek Harness</button>
+<a class="pp-gh" href="https://github.com/DINHDUY/dsh-tower-of-hanoi" target="_blank" rel="noopener">GitHub ↗</a>
 </div>
-</header>
-<section class="card">
-<h2>Install with DeepSeek Harness</h2>
-<ol>
-<li>Open DeepSeek Harness and go to <strong>Plugins</strong> (the Plugin Manager).</li>
-<li>Choose <strong>Add plugin</strong> and paste the repository URL.</li>
-</ol>
-<pre><code>https://github.com/DINHDUY/dsh-tower-of-hanoi</code></pre>
-<p class="muted">The shorthand <code>github:DINHDUY/dsh-tower-of-hanoi</code> works as well.</p>
-</section>
-<section class="card">
-<h2>About this game</h2>
-<p><strong>@local/tower-of-hanoi</strong> is a game plugin for DeepSeek Harness. The game runs inside the DeepSeek Harness web app once the plugin is installed; this page is its GitHub Pages showcase.</p>
-</section>
-<section class="card">
-<h2>Source</h2>
-<p><a href="https://github.com/DINHDUY/dsh-tower-of-hanoi">https://github.com/DINHDUY/dsh-tower-of-hanoi</a></p>
-</section>
-<footer>Published with the DeepSeek Harness plugin-publisher plugin.</footer>
-</main>
+<div id="pp-game"></div>
+<div class="pp-modal" id="pp-modal" hidden>
+  <div class="pp-modal-card" role="dialog" aria-modal="true" aria-label="Install instructions">
+    <div class="pp-modal-head">
+      <span>Install @local/tower-of-hanoi</span>
+      <button class="pp-modal-close" id="pp-modal-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="pp-modal-body">
+      <ol>
+        <li>Open DeepSeek Harness and go to <strong>Plugins</strong> (the Plugin Manager).</li>
+        <li>Choose <strong>Add plugin</strong> and paste the repository URL.</li>
+      </ol>
+      <pre><code>https://github.com/DINHDUY/dsh-tower-of-hanoi</code></pre>
+      <p class="pp-muted">The shorthand <code>github:DINHDUY/dsh-tower-of-hanoi</code> works as well.</p>
+      <p><a href="https://github.com/DINHDUY/dsh-tower-of-hanoi" target="_blank" rel="noopener">View the source on GitHub ↗</a></p>
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+window.__ppGameModule = null;
+window.__ModuleLoader__ = { load: function (def) { window.__ppGameModule = def; } };
+</script>
+<script src="./game.js"></script>
+<script>
+(function () {
+  'use strict';
+  var gameRoot = document.getElementById('pp-game');
+  function fail(message) {
+    gameRoot.textContent = '';
+    var box = document.createElement('div');
+    box.className = 'pp-error';
+    box.textContent = message;
+    gameRoot.appendChild(box);
+  }
+  var modal = document.getElementById('pp-modal');
+  function closeModal() { modal.hidden = true; }
+  document.getElementById('pp-install').addEventListener('click', function () { modal.hidden = false; });
+  document.getElementById('pp-modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeModal(); });
+  try {
+    if (!window.React || !window.ReactDOM) {
+      fail('React could not be loaded from the CDN. Check the connection and reload the page.');
+      return;
+    }
+    var module = window.__ppGameModule;
+    if (!module || typeof module.factory !== 'function') {
+      fail('The plugin script did not register with the module loader.');
+      return;
+    }
+    var React = window.React;
+    var plugin;
+    try {
+      plugin = module.factory(function require(name) {
+        if (name === 'react') return React;
+        throw new Error('the pages runtime only provides "react" (requested "' + name + '")');
+      });
+    } catch (err) {
+      fail('The plugin factory failed: ' + (err && err.message ? err.message : String(err)));
+      return;
+    }
+    var dictionaries = Object.create(null);
+    var main = null;
+    var ctx = {
+      effect: function (fn) { fn(); },
+      locale: {
+        register: function (ns, dict) { dictionaries[ns] = dict || {}; },
+        bind: function (ns) {
+          var language = String(navigator.language || 'en').toLowerCase();
+          var base = language.split('-')[0];
+          return function (key) {
+            var dict = dictionaries[ns] || {};
+            var table = dict[language] || dict[base] || dict.en;
+            if (table && Object.prototype.hasOwnProperty.call(table, key)) return table[key];
+            return key;
+          };
+        },
+      },
+      slots: {
+        inject: function (name, fn) { fn(); },
+        register: function (desc, Component) {
+          if (desc && desc.name === 'main' && typeof Component === 'function') {
+            main = { desc: desc, Component: Component };
+          }
+        },
+      },
+    };
+    try {
+      plugin.apply(ctx);
+    } catch (err) {
+      fail('The plugin could not start: ' + (err && err.message ? err.message : String(err)));
+      return;
+    }
+    if (!main) {
+      fail('The plugin did not register a main panel, so there is nothing to play here.');
+      return;
+    }
+    var props = {};
+    try {
+      props = (main.desc && typeof main.desc.inject === 'function' ? main.desc.inject() : null) || {};
+    } catch (err) {
+      props = {};
+    }
+    window.ReactDOM.createRoot(gameRoot).render(React.createElement(main.Component, props));
+  } catch (err) {
+    fail('Unexpected error while starting the game: ' + (err && err.message ? err.message : String(err)));
+  }
+})();
+</script>
 </body>
 </html>
