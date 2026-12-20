@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@local/tower-of-hanoi</title>
+<meta name="description" content="">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --fg: #1c2024;
+  --muted: #57606a;
+  --line: #d0d7de;
+  --accent: #2b6cb0;
+  --code-bg: #eff2f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --line: #30363d;
+    --accent: #79b8f1;
+    --code-bg: #21262d;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+header { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+.icon { width: 64px; height: 64px; flex: none; }
+.icon svg { width: 64px; height: 64px; display: block; }
+h1 { margin: 0; font-size: 28px; line-height: 1.25; }
+.tagline { margin: 6px 0 0; color: var(--muted); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 10px; font-size: 17px; }
+.card p { margin: 8px 0; }
+ol { margin: 8px 0; padding-left: 22px; }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+p code { background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#0b1020" stroke="rgba(120, 180, 255, 0.4)" stroke-width="2"/>
+  <rect x="8" y="48" width="48" height="6" rx="2" fill="#8a5a33"/>
+  <rect x="14" y="16" width="4" height="32" rx="2" fill="#c9d2de"/>
+  <rect x="30" y="16" width="4" height="32" rx="2" fill="#c9d2de"/>
+  <rect x="46" y="16" width="4" height="32" rx="2" fill="#c9d2de"/>
+  <rect x="8" y="42" width="20" height="6" rx="3" fill="#ff5555"/>
+  <rect x="10" y="36" width="16" height="6" rx="3" fill="#ffa030"/>
+  <rect x="12" y="30" width="12" height="6" rx="3" fill="#ffe14d"/>
+  <rect x="32" y="42" width="16" height="6" rx="3" fill="#4dd07a"/>
+  <rect x="34" y="36" width="12" height="6" rx="3" fill="#3fb7e0"/>
+  <rect x="48" y="42" width="12" height="6" rx="3" fill="#b06ae0"/>
+</svg></div>
+<div>
+<h1>@local/tower-of-hanoi</h1>
+
+</div>
+</header>
+<section class="card">
+<h2>Install with DeepSeek Harness</h2>
+<ol>
+<li>Open DeepSeek Harness and go to <strong>Plugins</strong> (the Plugin Manager).</li>
+<li>Choose <strong>Add plugin</strong> and paste the repository URL.</li>
+</ol>
+<pre><code>https://github.com/DINHDUY/dsh-tower-of-hanoi</code></pre>
+<p class="muted">The shorthand <code>github:DINHDUY/dsh-tower-of-hanoi</code> works as well.</p>
+</section>
+<section class="card">
+<h2>About this game</h2>
+<p><strong>@local/tower-of-hanoi</strong> is a game plugin for DeepSeek Harness. The game runs inside the DeepSeek Harness web app once the plugin is installed; this page is its GitHub Pages showcase.</p>
+</section>
+<section class="card">
+<h2>Source</h2>
+<p><a href="https://github.com/DINHDUY/dsh-tower-of-hanoi">https://github.com/DINHDUY/dsh-tower-of-hanoi</a></p>
+</section>
+<footer>Published with the DeepSeek Harness plugin-publisher plugin.</footer>
+</main>
+</body>
+</html>
